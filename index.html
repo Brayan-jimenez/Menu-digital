@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mesa Colombiana - Menú Interactivo</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+   
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen">
+
+    <div class="bg-overlay"></div>
+
+    <!-- HEADER  -->
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="header-eyebrow">✦ Cocina casera con sabor auténtico ✦</p>
+            <h1 class="header-title">La Mesa Colombiana</h1>
+            <p class="header-sub">Menú Interactivo · Pide desde tu mesa</p>
+        </div>
+    </header>
+
+    <!--  NAVEGACIÓN DE CATEGORÍAS  -->
+    <nav class="category-nav" id="category-nav">
+        <button class="cat-btn active" data-tab="dia" onclick="cambiarTab('dia')">
+            <span class="cat-icon">⭐</span>
+            <span>Menú del Día</span>
+        </button>
+        <button class="cat-btn" data-tab="fuerte" onclick="cambiarTab('fuerte')">
+            <span class="cat-icon">🥩</span>
+            <span>Platos Fuertes</span>
+        </button>
+        <button class="cat-btn" data-tab="desayuno" onclick="cambiarTab('desayuno')">
+            <span class="cat-icon">🥞</span>
+            <span>Desayunos</span>
+        </button>
+        <button class="cat-btn" data-tab="bebidas" onclick="cambiarTab('bebidas')">
+            <span class="cat-icon">🥤</span>
+            <span>Bebidas</span>
+        </button>
+    </nav>
+
+    <!--  CONTENIDO PRINCIPAL  -->
+    <main class="main-content">
+
+        <!--  SECCIÓN: MENÚ DEL DÍA  -->
+        <section id="tab-dia" class="tab-section active-tab">
+            <h2 class="section-heading">✨ Plato del Día</h2>
+            <p class="section-sub">Combo completo preparado cada mañana por nuestros chefs</p>
+
+            <div class="plato-dia-card">
+                <div class="plato-dia-img-wrap">
+                    
+                    <img
+                        src="assets/plato fuerte/pollo con arroz.jpg"
+                        alt="Menú del Día"
+                        class="plato-dia-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                    <div class="img-fallback" style="display:none">🍽</div>
+                </div>
+                <div class="plato-dia-body">
+                    <div class="plato-dia-badge">Oferta del Día</div>
+                    <h3 class="plato-dia-titulo">Combo Menú del Día Completo</h3>
+                    <p class="plato-dia-desc">
+                        Pollo con arroz, ensalada, patacón y Jugo natural de la casa
+                    </p>
+                    <div class="plato-dia-footer">
+                        <span class="precio-grande">$20.000</span>
+                        <button class="btn-agregar-dia" onclick="agregarAlPedido(99, 'Menú del Día Completo', 20000)">
+                            + Agregar al Pedido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--  SECCIÓN: PLATOS FUERTES  -->
+        <section id="tab-fuerte" class="tab-section">
+            <h2 class="section-heading">🥩 Platos Fuertes</h2>
+            <p class="section-sub">Preparados a la orden con ingredientes frescos</p>
+            <div class="food-grid" id="grid-fuerte">
+              
+            </div>
+        </section>
+
+        <!--  SECCIÓN: DESAYUNOS  -->
+        <section id="tab-desayuno" class="tab-section">
+            <h2 class="section-heading">🥞 Desayunos</h2>
+            <p class="section-sub">Servidos de 6:00 am a 11:00 am</p>
+            <div class="food-grid" id="grid-desayuno">
+               
+            </div>
+        </section>
+
+        <!--  SECCIÓN: BEBIDAS -->
+        <section id="tab-bebidas" class="tab-section">
+            <h2 class="section-heading">🥤 Bebidas</h2>
+            <p class="section-sub">Jugos naturales, gaseosas y más</p>
+            <div class="food-grid" id="grid-bebidas">
+              
+            </div>
+        </section>
+
+    </main>
+
+    <!--  PANEL DEL PEDIDO  -->
+    <aside class="order-panel" id="order-panel">
+        <div class="order-header">
+            <h3 class="order-title">🛒 Tu Pedido</h3>
+            <span class="order-count" id="order-count">0</span>
+        </div>
+
+        <div class="order-empty" id="order-empty">
+            <span style="font-size:2rem">🍽</span>
+            <p>Tu pedido está vacío</p>
+            <p style="font-size:0.75rem;opacity:.6">Selecciona tus platos preferidos</p>
+        </div>
+
+        <ul class="order-list" id="lista-pedido"></ul>
+
+        <div class="order-total-row" id="order-total-row" style="display:none">
+            <span>Tú valor total</span>
+            <span id="total-precio" class="order-total-monto">$0</span>
+        </div>
+
+        <button class="btn-enviar" id="btn-enviar" onclick="enviarACaja()" disabled>
+            📨 Enviar Pedido al Mesero
+        </button>
+
+        <p class="order-nota">El mesero recibirá tu pedido y lo llevará a cocina</p>
+    </aside>
+
+    <!--  NOTIFICACIÓN TOAST  -->
+    <div class="toast" id="toast"></div>
+
+    <!--  MODAL DE CONFIRMACIÓN -->
+    <div class="modal-overlay" id="modal-overlay" style="display:none">
+        <div class="modal-box">
+            <div style="font-size:2.5rem;margin-bottom:1rem">✅</div>
+            <h3 class="modal-title">¡Pedido Enviado!</h3>
+            <p class="modal-desc" id="modal-desc"></p>
+            <div class="modal-total" id="modal-total"></div>
+            <button class="modal-btn" onclick="cerrarModal()">Listo</button>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
